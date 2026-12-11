@@ -1,0 +1,49 @@
+# Pipeline de calidad de BiblioTech.
+# Se ejecuta en cada push. Hoy solo corre las pruebas unitarias.
+# PARTE 5: agreguen las puertas de análisis estático, seguridad y dependencias.
+name: Pipeline de Calidad BiblioTech
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  verificacion-calidad:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Instalar dependencias y herramientas de calidad
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 bandit pip-audit pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      # Puerta 1: Pruebas unitarias
+      - name: Puerta 1 - Pruebas Unitarias (pytest)
+        run: |
+          pytest
+
+      # Puerta 2: Analizador de estilo PEP 8
+      - name: Puerta 2 - Linter PEP 8 (flake8)
+        run: |
+          flake8 .
+
+      # Puerta 3: Auditoria de seguridad en codigo fuente
+      - name: Puerta 3 - Auditoria de Seguridad (bandit)
+        run: |
+          bandit -r . -x ./venv,./.venv
+
+      # Puerta 4: Auditoria de vulnerabilidades en dependencias
+      - name: Puerta 4 - Auditoria de Dependencias (pip-audit)
+        run: |
+          pip-audit
