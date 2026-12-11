@@ -5,7 +5,7 @@ Portafolio del semestre - Ciclo de Vida del Software AUY1102
 **Estudiante:** Catalina Martínez  
 **Asignatura:** Ciclo de Vida del Software (AUY1102)  
 
-Este repositorio reúne las cinco prácticas desarrolladas durante el semestre, documentando el proceso completo del ciclo de vida del software: desde las pruebas unitarias y la integración continua con GitHub Actions, hasta la medición de rendimiento con métricas DORA y el análisis de seguridad DevSecOps. Cada sección incluye sus evidencias técnicas y un cómic explicativo del proceso, los errores enfrentados y su solución.
+Este repositorio reúne las cinco prácticas desarrolladas durante el semestre, documentando el proceso casi completo ciclo de vida del software: desde las pruebas unitarias y la integración continua con GitHub Actions, hasta la medición de rendimiento con métricas DORA y el análisis de seguridad DevSecOps. Cada sección incluye sus evidencias técnicas y un cómic explicativo del proceso, los errores enfrentados y su solución.
 
 ## Índice de Prácticas y Cómics
 
@@ -18,4 +18,3 @@ Este repositorio reúne las cinco prácticas desarrolladas durante el semestre, 
 | 05 | Seguridad en el Pipeline (Guía 3.2.4) | [Ir a Práctica 5](./05-seguridad/README.md) | ![Cómic 5](./05-seguridad/comic/comic5.png) |
 
 ---
-*Nota de transparencia: Los textos estructurados y guiones de apoyo fueron redactados con asistencia de IA; las capturas, códigos, métricas y evidencias técnicas corresponden a los trabajos reales desarrollados en el semestre.*
